@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cineprofile"
+version = "0.1.0"
+description = "Content-based movie recommendations with MovieLens 32M"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=1.4,<2",
+    "numpy>=2,<3",
+    "scipy>=1.15,<2",
+    "scikit-learn>=1.6,<2",
+    "threadpoolctl>=3.5,<4",
+    "streamlit>=1.67,<2",
+]
+
+[project.scripts]
+cineprofile-prepare = "cineprofile.features:main"
+cineprofile-evaluate = "cineprofile.evaluation:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cineprofile"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["artifacts", "data", "report", "results"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
