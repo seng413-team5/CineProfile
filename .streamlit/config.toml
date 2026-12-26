@@ -1,0 +1,29 @@
+[server]
+address = "127.0.0.1"
+headless = true
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "dark"
+font = "Inter, sans-serif"
+baseFontSize = 16
+baseRadius = "0.75rem"
+primaryColor = "#BBA7FF"
+backgroundColor = "#080B13"
+secondaryBackgroundColor = "#111625"
+textColor = "#F5F5FC"
+borderColor = "#303B53"
+showWidgetBorder = true
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/cineprofile/InterVariable.woff2"
+weight = "100 900"
+style = "normal"
