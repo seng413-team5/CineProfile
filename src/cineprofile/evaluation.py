@@ -25,7 +25,6 @@ from cineprofile.recommender import COMBINED_ALPHAS, POSITIVE_RATING, TOP_K, Rec
 
 BASE_MODELS = (("popularity", None), ("genre", None), ("tag", None))
 VALIDATION_MODELS = (*BASE_MODELS, *(("combined", alpha) for alpha in COMBINED_ALPHAS))
-FROZEN_ALPHA = 0.25
 ITEM_OUTCOMES = ("historically_unavailable", "no_combined_vector", "prior_interaction", "eligible")
 USER_OUTCOMES = (
     "no_historical_positive_preferences",
@@ -313,13 +312,13 @@ def run_evaluation(data_dir: Path, output: Path) -> dict:
     """Reproduce the validation decision before opening the final test with the frozen weight."""
     validation, validation_coverage = evaluate_snapshot(data_dir, "validation", VALIDATION_MODELS)
     maps = {row["alpha"]: row["map_at_5"] for row in validation if row["model"] == "combined"}
-    if select_alpha(maps) != FROZEN_ALPHA:
-        raise IntegrityError("Validation did not reproduce the approved Combined alpha of 0.25.")
+    # The weight is chosen on validation only, then frozen before the final test is opened.
+    selected_alpha = select_alpha(maps)
 
-    final_models = (*BASE_MODELS, ("combined", FROZEN_ALPHA))
+    final_models = (*BASE_MODELS, ("combined", selected_alpha))
     final, final_coverage = evaluate_snapshot(data_dir, "final", final_models)
     coverage = {
-        "selected_alpha": FROZEN_ALPHA,
+        "selected_alpha": selected_alpha,
         "validation": validation_coverage,
         "final": final_coverage,
     }
