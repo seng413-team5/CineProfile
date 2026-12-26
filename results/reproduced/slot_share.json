@@ -1,0 +1,28 @@
+{
+  "evaluated_users": 7495,
+  "candidate_movies": 52995,
+  "genre_only_candidates": 10720,
+  "genre_only_candidate_share": 0.2022832342673837,
+  "models": {
+    "tag": {
+      "slots": 37475,
+      "genre_only_slots": 0,
+      "genre_only_share": 0.0
+    },
+    "combined_alpha_0.05": {
+      "slots": 37475,
+      "genre_only_slots": 0,
+      "genre_only_share": 0.0
+    },
+    "combined_alpha_0.25": {
+      "slots": 37475,
+      "genre_only_slots": 0,
+      "genre_only_share": 0.0
+    },
+    "combined_alpha_0.5": {
+      "slots": 37475,
+      "genre_only_slots": 0,
+      "genre_only_share": 0.0
+    }
+  }
+}

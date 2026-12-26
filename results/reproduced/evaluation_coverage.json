@@ -1,0 +1,51 @@
+{
+  "selected_alpha": 0.05,
+  "validation": {
+    "positive_items": {
+      "total": 2514542,
+      "historically_unavailable": 151185,
+      "no_combined_vector": 940,
+      "prior_interaction": 925,
+      "eligible": 2361492
+    },
+    "users": {
+      "total": 33079,
+      "no_historical_positive_preferences": 26905,
+      "positive_history_without_combined_profile": 0,
+      "usable_profile_without_eligible_relevance": 170,
+      "primary_cohort": 6004
+    },
+    "historical_movies": 29307,
+    "common_candidate_movies": 28626,
+    "users_without_eligible_relevance": 204,
+    "users_without_combined_profile": 26905,
+    "evaluated_users": 6004,
+    "cutoff_timestamp": 1446939903,
+    "snapshot_id": "c4f4c73e7dd61c967c0b5d1a9bcd79c120343bbf5edea16ad361fcd845642aaa",
+    "elapsed_seconds": 91.44066180000664
+  },
+  "final": {
+    "positive_items": {
+      "total": 3179448,
+      "historically_unavailable": 267628,
+      "no_combined_vector": 2678,
+      "prior_interaction": 1895,
+      "eligible": 2907247
+    },
+    "users": {
+      "total": 38272,
+      "no_historical_positive_preferences": 30471,
+      "positive_history_without_combined_profile": 0,
+      "usable_profile_without_eligible_relevance": 306,
+      "primary_cohort": 7495
+    },
+    "historical_movies": 55231,
+    "common_candidate_movies": 52995,
+    "users_without_eligible_relevance": 316,
+    "users_without_combined_profile": 30471,
+    "evaluated_users": 7495,
+    "cutoff_timestamp": 1538551300,
+    "snapshot_id": "5d04840e47590bfa8a97f231d748593c88f496824ec3fb088b3e141bc45c9d22",
+    "elapsed_seconds": 76.10354939999525
+  }
+}
